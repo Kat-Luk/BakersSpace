@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Baker" s Space"
+rootProject.name = "Baker' s Space"
 include(":app")
  
