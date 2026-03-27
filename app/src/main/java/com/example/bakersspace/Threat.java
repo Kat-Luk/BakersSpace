@@ -6,7 +6,7 @@ import java.util.Random;
 public class Threat {
     private String name;
     private static int skill, resilience, energy, maxEnergy;
-    private String[] names = {"Threat1", "Threat2", "Threat3", "Threat4", "Threat5"};
+    private String[] names = {"Candy Crab", "Tiramisu Thundercloud", "Biscuit Beaver", "Donut Deer", "Hungry Harpy"};
 
     /**
      * Constructor for Threat
@@ -26,10 +26,7 @@ public class Threat {
      * @return true if the threat is defeated, false otherwise
      */
     public boolean isDefeated(){
-        if(energy <= 0){
-            return true;
-        }
-        return false;
+        return energy <= 0;
     }
 
 
