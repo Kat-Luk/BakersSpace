@@ -1,12 +1,11 @@
 package com.example.bakersspace;
-import android.annotation.SuppressLint;
 
 import java.util.Random;
 
 public class Threat {
     private String name;
-    private static int skill, resilience, energy, maxEnergy;
-    private String[] names = {"Candy Crab", "Tiramisu Thundercloud", "Biscuit Beaver", "Donut Deer", "Hungry Harpy"};
+    private int skill, resilience, energy, maxEnergy;
+    private final String[] names = {"Candy Crab", "Tiramisu Thundercloud", "Biscuit Beaver", "Donut Deer", "Hungry Harpy"};
 
     /**
      * Constructor for Threat
@@ -14,11 +13,11 @@ public class Threat {
      */
     public Threat() {
         Random random = new Random();
-        int i = random.nextInt(names.length-1);
-        name = names[i];
-        int skill = random.nextInt(10);
-        int resilience = random.nextInt(10);
-        int energy = random.nextInt(10);
+        int i = random.nextInt(names.length);
+        this.name = names[i];        this.skill = random.nextInt(10) + 5;
+        this.resilience = random.nextInt(5) + 1;
+        this.maxEnergy = random.nextInt(50) + 50;
+        this.energy = maxEnergy;
     }
 
     /**
@@ -29,21 +28,75 @@ public class Threat {
         return energy <= 0;
     }
 
-
     /**
-     * The method ensures a threat attacks a crew member.
+     * The method ensures a threat attacks a crew member with varied damage logic.
+     * Includes Critical Hits, Misses, and Special Abilities based on Threat type.
      * @param cm the threat's target
      */
-    public static void attack(CrewMember cm){
+    public void attack(CrewMember cm){
         Random random = new Random();
-        @SuppressLint({"NewApi", "LocalSuppress"}) int scale = random.nextInt(50, 150);//Api call misbehavior lol
-        int damage = skill * scale / 100;    //scales damage randomly
+        int roll = random.nextInt(100);
+        int scale = 100;
+        String attackType = "striking";
 
-        //add once Crewmember functionality is there
-        //cm.setEnergy(cm.getEnergy() - damage);
+        if (roll < 5) { // 5% Miss chance
+            System.out.println(name + " lunges at " + cm.getName() + " but trips and misses:(");
+            return;
+        } else if (roll < 25) { // 20% Special Ability chance
+            scale = 200;
+            attackType = getSpecialAbilityName();
+        } else if (roll > 95) { // 5% Critical Hit chance
+            scale = 500;
+            attackType = "CRITICAL HITTING!! YOU'RE COOKED";
+        }
 
+        int damage = (skill * scale) / 100;
+        System.out.println(name + " is " + attackType + cm.getName() + ", inflicting " + damage + " damage!");
+        cm.defend(damage);
     }
 
+    private String getSpecialAbilityName() {
+        switch (name) {
+            case "Candy Crab": return "snapping sweetly at ";
+            case "Tiramisu Thundercloud": return "tira missing ";
+            case "Biscuit Beaver": return "building that dam for ";
+            case "Donut Deer": return "having enough of glazing ";
+            case "Hungry Harpy": return "starting to feast on ";
+            default: return "rushing at ";
+        }
+    }
+
+    /**
+     * Handles taking damage with defense mechanics of dodging.
+     * @param damage the damage dealt to the threat
+     */
+    public void defend(int damage) {
+        Random random = new Random();
+        
+        // 15% dodge chance
+        if (random.nextInt(100) < 15) {
+            System.out.println(name + " performed a quick maneuver and DODGED the attack!");
+            return;
+        }
+
+        int currentResilience = resilience;
+        
+        // Double resilience when below 35% health
+        if (energy < (maxEnergy * 0.35)) {
+            System.out.println(name + " is angy!!>:( Its defenses have hardened!");
+            currentResilience *= 2;
+        }
+
+        int actualDamage = damage - currentResilience;
+        if (actualDamage < 0) {
+            actualDamage = 0;
+        }
+
+        energy -= actualDamage;
+        if (energy < 0) energy = 0;
+
+        System.out.println(name + " takes " + actualDamage + " damage! (Health: " + energy + "/" + maxEnergy + ")");
+    }
 
     /**
      * Getters and setters
@@ -56,43 +109,39 @@ public class Threat {
         this.name = name;
     }
 
-    public static int getSkill() {
+    public int getSkill() {
         return skill;
     }
 
-    public static void setSkill(int skill) {
-        Threat.skill = skill;
+    public void setSkill(int skill) {
+        this.skill = skill;
     }
 
-    public static int getResilience() {
+    public int getResilience() {
         return resilience;
     }
 
-    public static void setResilience(int resilience) {
-        Threat.resilience = resilience;
+    public void setResilience(int resilience) {
+        this.resilience = resilience;
     }
 
-    public static int getEnergy() {
+    public int getEnergy() {
         return energy;
     }
 
-    public static void setEnergy(int energy) {
-        Threat.energy = energy;
+    public void setEnergy(int energy) {
+        this.energy = energy;
     }
 
-    public static int getMaxEnergy() {
+    public int getMaxEnergy() {
         return maxEnergy;
     }
 
-    public static void setMaxEnergy(int maxEnergy) {
-        Threat.maxEnergy = maxEnergy;
+    public void setMaxEnergy(int maxEnergy) {
+        this.maxEnergy = maxEnergy;
     }
 
     public String[] getNames() {
         return names;
-    }
-
-    public void setNames(String[] names) {
-        this.names = names;
     }
 }

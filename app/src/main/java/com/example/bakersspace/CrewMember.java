@@ -26,7 +26,6 @@ public abstract class CrewMember {
         this.currentEnergy = maxEnergy;
         this.experience = experience;
         totalCrewMembers++;
-
     }
 
     CrewMember(){
