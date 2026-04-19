@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Mission Control"
+        android:textSize="28sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="Select Two Crew Members" />
+
+    <Spinner
+        android:id="@+id/spinner_crew1"
+        android:layout_width="299dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/txt_preview1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Skill: -- | Resilience: --"
+        android:layout_marginBottom="16dp" />
+
+    <Spinner
+        android:id="@+id/spinner_crew2"
+        android:layout_width="299dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp" />
+
+    <TextView
+        android:id="@+id/txt_preview2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Skill: -- | Resilience: --"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btn_launch_mission"
+        android:layout_width="299dp"
+        android:layout_height="wrap_content"
+        android:text="LAUNCH MISSION"
+        android:layout_marginBottom="12dp" />
+
+    <ProgressBar
+        android:id="@+id/progress_mission"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="299dp"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:visibility="gone"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:id="@+id/txt_mission_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Waiting for orders..."
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btn_mission_log"
+        android:layout_width="299dp"
+        android:layout_height="wrap_content"
+        android:text="Mission Log" />
+
+</LinearLayout>

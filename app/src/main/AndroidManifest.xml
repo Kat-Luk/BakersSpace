@@ -23,6 +23,7 @@
         <activity android:name=".OvenQuartersActivity"/>
         <activity android:name=".BakeMemberActivity"/>
         <activity android:name=".CrewMemberDetailActivity"/>
+        <activity android:name=".MissionControlActivity"/>
     </application>
 
 </manifest>
