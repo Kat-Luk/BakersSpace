@@ -15,6 +15,7 @@ public abstract class CrewMember {
     private int currentEnergy;
     private int experience;
     private static int totalCrewMembers = 0;
+    private int avatarResId = -1;//need this so that the profile pic appears in the member info
 
     CrewMember(String name, String specialization, int skill, int resilence, int maxEnergy, int experience){
         this.id = UUID.randomUUID().toString();
@@ -107,5 +108,11 @@ public abstract class CrewMember {
     }
     public void setExperience(int experience) {
         this.experience = experience;
+    }
+    public int getAvatarResId() {
+        return avatarResId;
+    }
+    public void setAvatarResId(int avatarResId) {
+        this.avatarResId = avatarResId;
     }
 }

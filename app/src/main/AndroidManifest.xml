@@ -22,6 +22,7 @@
         </activity>
         <activity android:name=".OvenQuartersActivity"/>
         <activity android:name=".BakeMemberActivity"/>
+        <activity android:name=".CrewMemberDetailActivity"/>
     </application>
 
 </manifest>
