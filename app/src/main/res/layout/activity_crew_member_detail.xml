@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Here's the member's details, enjoyy:)"
+        android:layout_marginBottom="24dp" />
+
+    <ImageView
+        android:id="@+id/ivAvatar"
+        android:layout_width="217dp"
+        android:layout_height="201dp"
+        android:layout_gravity="center"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:id="@+id/tvName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginBottom="4dp"
+        android:textSize="24sp" />
+
+    <TextView
+        android:id="@+id/tvSpecialization"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginBottom="24dp"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/tvSkill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/tvResilience"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/tvEnergy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/tvExperience"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/btnSendToSim"
+        android:layout_width="match_parent"
+        android:layout_height="59dp"
+        android:layout_marginBottom="12dp"
+        android:text="Send to Cooking Simulation" />
+
+    <Button
+        android:id="@+id/btnSendToMission"
+        android:layout_width="match_parent"
+        android:layout_height="61dp"
+        android:layout_marginBottom="12dp"
+        android:text="Send to Mission Control" />
+
+    <Button
+        android:id="@+id/btnRecharge"
+        android:layout_width="match_parent"
+        android:layout_height="59dp"
+        android:text="Recharge Energy" />
+
+</LinearLayout>

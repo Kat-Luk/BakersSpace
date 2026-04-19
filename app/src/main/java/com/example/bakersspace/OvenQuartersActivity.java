@@ -12,24 +12,29 @@ import java.util.List;
 
 public class OvenQuartersActivity extends AppCompatActivity {
 
+    private RecyclerView recyclerView;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_oven_quarters);
 
-        List<CrewMember> members = OvenQuarters.getInstance().getMembers();
-
-        RecyclerView recyclerView = findViewById(R.id.recyclerViewMembers);
+        recyclerView = findViewById(R.id.recyclerViewMembers);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(new CrewMemberAdapter(members, member -> {
-            // TODO: uncomment once CrewMemberDetailsActivity exists
-            // Intent intent = new Intent(this, CrewMemberDetailsActivity.class);
-            // intent.putExtra("CREW_MEMBER_ID", member.getId());
-            // startActivity(intent);
-        }));
 
         findViewById(R.id.btnBakeNewMember).setOnClickListener(v -> {
             startActivity(new Intent(this, BakeMemberActivity.class));
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        List<CrewMember> members = OvenQuarters.getInstance().getMembers();
+        recyclerView.setAdapter(new CrewMemberAdapter(members, member -> {
+            Intent intent = new Intent(this, CrewMemberDetailActivity.class);
+            intent.putExtra(CrewMemberDetailActivity.EXTRA_MEMBER_ID, member.getId());
+            startActivity(intent);
+        }));
     }
 }
