@@ -29,8 +29,7 @@ public class OvenQuartersActivity extends AppCompatActivity {
         }));
 
         findViewById(R.id.btnBakeNewMember).setOnClickListener(v -> {
-            // TODO: uncomment once BakeMemberActivity exists
-            // startActivity(new Intent(this, BakeMemberActivity.class));
+            startActivity(new Intent(this, BakeMemberActivity.class));
         });
     }
 }
