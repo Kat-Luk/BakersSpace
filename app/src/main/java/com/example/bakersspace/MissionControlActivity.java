@@ -15,18 +15,23 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
 
 public class MissionControlActivity extends AppCompatActivity {
 
     private Spinner spinner1, spinner2;
     private TextView txtPreview1, txtPreview2, txtStatus;
-    private Button launchButton, btnLog;
+    private Button btnLaunch, btnLog;
     private ProgressBar progressBar;
     
     private Storage storage;
     private List<CrewMember> availableMembers;
     private List<String> memberNames;
+    
+    private Queue<String> missionMessages = new LinkedList<>();
+    private Handler handler = new Handler();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,7 +42,7 @@ public class MissionControlActivity extends AppCompatActivity {
         initViews();
         setupSpinners();
 
-        launchButton.setOnClickListener(v -> launchMission());
+        btnLaunch.setOnClickListener(v -> launchMission());
         btnLog.setOnClickListener(v -> showMissionLog());
     }
 
@@ -47,7 +52,7 @@ public class MissionControlActivity extends AppCompatActivity {
         txtPreview1 = findViewById(R.id.txt_preview1);
         txtPreview2 = findViewById(R.id.txt_preview2);
         txtStatus = findViewById(R.id.txt_mission_status);
-        launchButton = findViewById(R.id.btn_launch_mission);
+        btnLaunch = findViewById(R.id.btn_launch_mission);
         btnLog = findViewById(R.id.btn_mission_log);
         progressBar = findViewById(R.id.progress_mission);
     }
@@ -94,38 +99,61 @@ public class MissionControlActivity extends AppCompatActivity {
         int pos2 = spinner2.getSelectedItemPosition();
 
         if (pos1 == pos2) {
-            Toast.makeText(this, "Silly goose, don't duplicate people:( Choose two!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Silly, choose two different people:)!", Toast.LENGTH_SHORT).show();
             return;
         }
 
         CrewMember cm1 = availableMembers.get(pos1);
         CrewMember cm2 = availableMembers.get(pos2);
 
-        launchButton.setEnabled(false);
+        // Lock UI
+        btnLaunch.setEnabled(false);
         spinner1.setEnabled(false);
         spinner2.setEnabled(false);
         progressBar.setVisibility(View.VISIBLE);
-        txtStatus.setText("Mission in progress... Battling the sweetness!");
+        missionMessages.clear();
 
-        new Handler().postDelayed(() -> {
-            MissionControl.getInstance().launchMission(cm1, cm2);
-            
-            launchButton.setEnabled(true);
-            spinner1.setEnabled(true);
-            spinner2.setEnabled(true);
-            progressBar.setVisibility(View.GONE);
-            txtStatus.setText("Mission complete! Check the log for details.");
+        // Run mission and collect messages
+        MissionControl.getInstance().launchMission(cm1, cm2, new MissionControl.MissionListener() {
+            @Override
+            public void onActionUpdate(String message) {
+                missionMessages.add(message);
+            }
 
-            setupSpinners();
-            
-            Toast.makeText(this, "Mission Finished!", Toast.LENGTH_SHORT).show();
-        }, 3000);
+            @Override
+            public void onMissionEnd(boolean success, String summary) {
+                missionMessages.add(summary);
+                displayMessagesSequentially();
+            }
+        });
+    }
+
+    //Shows all the mission details so its more fun
+    private void displayMessagesSequentially() {
+        if (missionMessages.isEmpty()) {
+            finalizeUIAfterMission();
+            return;
+        }
+
+        String msg = missionMessages.poll();
+        txtStatus.setText(msg);
+
+        handler.postDelayed(this::displayMessagesSequentially, 3000);
+    }
+
+    private void finalizeUIAfterMission() {
+        btnLaunch.setEnabled(true);
+        spinner1.setEnabled(true);
+        spinner2.setEnabled(true);
+        progressBar.setVisibility(View.GONE);
+        setupSpinners();
+        Toast.makeText(this, "Mission sequence complete.", Toast.LENGTH_SHORT).show();
     }
 
     private void showMissionLog() {
         List<String> history = MissionControl.getInstance().getMissionHistory();
         if (history.isEmpty()) {
-            Toast.makeText(this, "No missions recorded yet.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "No missions yet:(.", Toast.LENGTH_SHORT).show();
             return;
         }
 

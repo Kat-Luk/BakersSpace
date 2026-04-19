@@ -17,88 +17,93 @@ public class MissionControl {
     }
 
     /**
-     * Launches a mission with two crew members against a generated threat.
-     * Rounds play out: CM1 acts, Threat attacks CM1, CM2 acts, Threat attacks CM2.
-     *
-     * @param cm1 First crew member
-     * @param cm2 Second crew member
+     * Interface to receive live updates from the mission.
      */
-    public void launchMission(CrewMember cm1, CrewMember cm2) {
+    public interface MissionListener {
+        void onActionUpdate(String message);
+        void onMissionEnd(boolean success, String summary);
+    }
+
+    /**
+     * Sends step-by-step updates to the listener so the display can update!!
+     */
+    public void launchMission(CrewMember cm1, CrewMember cm2, MissionListener listener) {
         Threat threat = new Threat();
         int round = 1;
 
-        System.out.println("--- Mission Started! ---");
-        System.out.println("Crew: " + cm1.getName() + " & " + cm2.getName());
-        System.out.println("Threat: " + threat.getName() + " (Energy: " + threat.getEnergy() + ")");
+        listener.onActionUpdate("--- Mission Started! ---");
+        listener.onActionUpdate("Crew: " + cm1.getName() + " & " + cm2.getName());
+        listener.onActionUpdate("Threat spotted: " + threat.getName() + "!");
 
         while (!threat.isDefeated() && (cm1.getCurrentEnergy() > 0 || cm2.getCurrentEnergy() > 0)) {
-            System.out.println("\nRound " + round++);
+            listener.onActionUpdate("ROUND " + round++);
 
             // Crew Member 1 Turn
             if (cm1.getCurrentEnergy() > 0) {
                 int damage = cm1.act();
-                threat.defend(damage);
+                listener.onActionUpdate(cm1.getName() + " strikes for " + damage + " damage!");
+                
+                String threatDefMsg = threat.defend(damage);
+                listener.onActionUpdate(threatDefMsg);
+                
                 if (threat.isDefeated()) break;
                 
-                // Threat counter-attacks CM1
-                threat.attack(cm1);
+                String threatAtkMsg = threat.attack(cm1);
+                listener.onActionUpdate(threatAtkMsg);
+                
                 if (cm1.getCurrentEnergy() <= 0) {
-                    System.out.println(cm1.getName() + " has fallen!");
+                    listener.onActionUpdate(cm1.getName() + " has fallen!");
                 }
             }
+
+            if (threat.isDefeated()) break;
 
             // Crew Member 2 Turn
-            if (threat.isDefeated()) break;
-            
             if (cm2.getCurrentEnergy() > 0) {
                 int damage = cm2.act();
-                threat.defend(damage);
+                listener.onActionUpdate(cm2.getName() + " strikes for " + damage + " damage!");
+                
+                String threatDefMsg = threat.defend(damage);
+                listener.onActionUpdate(threatDefMsg);
+                
                 if (threat.isDefeated()) break;
 
-                // Threat counter-attacks CM2
-                threat.attack(cm2);
+
+                //Threat attacks more!
+                String threatAtkMsg = threat.attack(cm2);
+                listener.onActionUpdate(threatAtkMsg);
+                
                 if (cm2.getCurrentEnergy() <= 0) {
-                    System.out.println(cm2.getName() + " has fallen!");
+                    listener.onActionUpdate(cm2.getName() + " has fallen!");
                 }
-            }
-            
-            if (cm1.getCurrentEnergy() <= 0 && cm2.getCurrentEnergy() <= 0) {
-                break; // Both defeated
             }
         }
 
-        finalizeMission(cm1, cm2, threat);
+        finalizeMission(cm1, cm2, threat, listener);
     }
 
-    private void finalizeMission(CrewMember cm1, CrewMember cm2, Threat threat) {
+    private void finalizeMission(CrewMember cm1, CrewMember cm2, Threat threat, MissionListener listener) {
         Storage storage = Storage.getInstance();
-        if (threat.isDefeated()) {
-            System.out.println("\nMISSION SUCCESS! " + threat.getName() + " was defeated.");
+        boolean success = threat.isDefeated();
+        String summary;
+
+        if (success) {
+            summary = "MISSION SUCCESS! " + threat.getName() + " was defeated.";
             missionHistory.add("Success: " + threat.getName() + " defeated by " + cm1.getName() + " and " + cm2.getName());
-            
-            // Gain experience for survivors
-            if (cm1.getCurrentEnergy() > 0) {
-                cm1.setExperience(cm1.getExperience() + 20);
-                System.out.println(cm1.getName() + " gained 20 XP!");
-            }
-            if (cm2.getCurrentEnergy() > 0) {
-                cm2.setExperience(cm2.getExperience() + 20);
-                System.out.println(cm2.getName() + " gained 20 XP!");
-            }
+
+            //Add exp for crew since they did it!!:3
+            if (cm1.getCurrentEnergy() > 0) cm1.setExperience(cm1.getExperience() + 20);
+            if (cm2.getCurrentEnergy() > 0) cm2.setExperience(cm2.getExperience() + 20);
         } else {
-            System.out.println("\nMISSION FAILED! The crew was defeated by " + threat.getName());
+            summary = "MISSION FAILED! The crew was defeated by " + threat.getName();
             missionHistory.add("Failure: Crew defeated by " + threat.getName());
         }
 
-        // Remove defeated members from program
-        if (cm1.getCurrentEnergy() <= 0) {
-            System.out.println(cm1.getName() + " has been removed from the crew.");
-            storage.removeCrewMember(cm1);
-        }
-        if (cm2.getCurrentEnergy() <= 0) {
-            System.out.println(cm2.getName() + " has been removed from the crew.");
-            storage.removeCrewMember(cm2);
-        }
+        //Defeated members are deleted poof gone
+        if (cm1.getCurrentEnergy() <= 0) storage.removeCrewMember(cm1);
+        if (cm2.getCurrentEnergy() <= 0) storage.removeCrewMember(cm2);
+
+        listener.onMissionEnd(success, summary);
     }
 
     public List<String> getMissionHistory() {
