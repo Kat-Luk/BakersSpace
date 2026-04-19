@@ -21,6 +21,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".OvenQuartersActivity"/>
+        <activity android:name=".BakeMemberActivity"/>
     </application>
 
 </manifest>
