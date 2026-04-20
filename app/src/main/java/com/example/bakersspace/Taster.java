@@ -34,11 +34,17 @@ public class Taster extends CrewMember{
         hasTheTea = random.nextInt(100) < 40;
 
         if (hasTheTea) {
-            System.out.println(getName() + ": " + teaQuotes[random.nextInt(teaQuotes.length)]);
-            hasTheTea = false;
             return damage * 4;
         }
-        System.out.println(getName() + ": " + noTeaQuotes[random.nextInt(noTeaQuotes.length)]);
         return damage;
+    }
+
+    @Override
+    public String getVoiceLine() {
+        Random random = new Random();
+        if (hasTheTea) {
+            return teaQuotes[random.nextInt(teaQuotes.length)];
+        }
+        return noTeaQuotes[random.nextInt(noTeaQuotes.length)];
     }
 }

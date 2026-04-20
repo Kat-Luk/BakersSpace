@@ -31,26 +31,31 @@ public class Waiter extends CrewMember{
     @Override
     public int act() {
         int damage = calculateDamage();
-        Random random = new Random();
         servingLevel++;
         if (servingLevel >= 10) {
-            System.out.println(getName() + ": " + servingQuotes[random.nextInt(servingQuotes.length)]);
             servingLevel = 10;
             return damage * 3;
         } else if (servingLevel >= 5) {
-            System.out.println(getName() + ": " + servingQuotes[random.nextInt(servingQuotes.length)]);
             return damage * 2;
         }
-        System.out.println(getName() + ": " + noServingQuotes[random.nextInt(servingQuotes.length)]);
         return damage;
     }
 
     @Override
-    public CrewMember defend(int damage) {
+    public String getVoiceLine() {
         Random random = new Random();
+        if (servingLevel >= 5) {
+            return servingQuotes[random.nextInt(servingQuotes.length)];
+        }
+        return noServingQuotes[random.nextInt(noServingQuotes.length)];
+    }
+
+    @Override
+    public CrewMember defend(int damage) {
         servingLevel -= 2;
         if (servingLevel < 0) {
             servingLevel = 0;
-        }return super.defend(damage);
+        }
+        return super.defend(damage);
     }
 }

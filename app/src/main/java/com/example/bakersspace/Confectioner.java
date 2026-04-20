@@ -31,20 +31,29 @@ public class Confectioner extends CrewMember{
     @Override
     public int act() {
         int damage = calculateDamage();
-        Random random = new Random();
         if (isCrashing){
-            System.out.println(getName() + ": " + noSugarRushQuotes[random.nextInt(noSugarRushQuotes.length)]);
             isCrashing = false;
+            sugarRushLevel = 0;
             return 0;
         }
         sugarRushLevel++;
         if (sugarRushLevel >= 3) {
-            System.out.println(getName() + ": " + sugarRushQuotes[random.nextInt(sugarRushQuotes.length)]);
             isCrashing = true;
             return damage + 10;
         } else {
-            System.out.println(getName() + ": Sugar about to kick in... (" + sugarRushLevel + "/3)");
             return damage;
+        }
+    }
+
+    @Override
+    public String getVoiceLine() {
+        Random random = new Random();
+        if (isCrashing) {
+            return sugarRushQuotes[random.nextInt(sugarRushQuotes.length)];
+        } else if (sugarRushLevel == 0) {
+            return noSugarRushQuotes[random.nextInt(noSugarRushQuotes.length)];
+        } else {
+            return "Sugar about to kick in... (" + sugarRushLevel + "/3)";
         }
     }
 }

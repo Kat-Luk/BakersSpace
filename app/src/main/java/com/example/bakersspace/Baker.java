@@ -31,10 +31,9 @@ public class Baker extends CrewMember{
     @Override
     public int act() {
         int damage = calculateDamage();
-        Random random = new Random();
         String currentBread = breadTypes[currentBreadIndex];
         currentBreadIndex = (currentBreadIndex + 1) % breadTypes.length;
-        System.out.println(getName() + ": " + attackQuotes[random.nextInt(attackQuotes.length)]);
+        
         switch (currentBread) {
             case "croissant":
                 return damage + 1;
@@ -51,5 +50,10 @@ public class Baker extends CrewMember{
             default:
                 return damage + 13;
         }
+    }
+
+    @Override
+    public String getVoiceLine() {
+        return attackQuotes[new Random().nextInt(attackQuotes.length)];
     }
 }
