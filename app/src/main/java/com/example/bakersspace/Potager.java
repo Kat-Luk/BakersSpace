@@ -28,8 +28,6 @@ public class Potager extends CrewMember{
     @Override
     public int act() {
         int damage = calculateDamage();
-        Random random = new Random();
-        System.out.println(getName() + ": " + attackQuotes[random.nextInt(attackQuotes.length)]);
 
         if (isHot) {
             this.setCurrentEnergy(this.getCurrentEnergy() - 5);
@@ -40,5 +38,10 @@ public class Potager extends CrewMember{
             isHot = true;
             return damage / 2;
         }
+    }
+
+    @Override
+    public String getVoiceLine() {
+        return attackQuotes[new Random().nextInt(attackQuotes.length)];
     }
 }

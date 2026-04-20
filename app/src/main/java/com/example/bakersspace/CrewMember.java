@@ -41,6 +41,11 @@ public abstract class CrewMember {
     }
 
     public abstract int act();
+
+    public String getVoiceLine() {
+        return "For SweetieBlob!";
+    }
+
     public CrewMember defend(int damage){
         int energy = damage - getResilence();
         if (energy < 0) {

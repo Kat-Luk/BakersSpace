@@ -93,7 +93,13 @@ public class SimulationManager {
                 if (missionCm1.getCurrentEnergy() > 0) {
                     pauseMission();
                     int damage = missionCm1.act();
+
+                    logMissionAction(missionCm1.getName() + ": \"" + missionCm1.getVoiceLine() + "\"");
+                    
+                    pauseMission();
                     logMissionAction(missionCm1.getName() + " strikes for " + damage + " damage!");
+                    
+                    pauseMission();
                     logMissionAction(missionThreat.defend(damage));
                     sendMissionState();
                     if (missionThreat.isDefeated()) break;
@@ -101,7 +107,10 @@ public class SimulationManager {
                     pauseMission();
                     logMissionAction(missionThreat.attack(missionCm1));
                     sendMissionState();
-                    if (missionCm1.getCurrentEnergy() <= 0) logMissionAction(missionCm1.getName() + " has fallen!");
+                    if (missionCm1.getCurrentEnergy() <= 0) {
+                        pauseMission();
+                        logMissionAction(missionCm1.getName() + " has fallen!");
+                    }
                 }
 
                 if (missionThreat.isDefeated()) break;
@@ -110,7 +119,13 @@ public class SimulationManager {
                 if (missionCm2.getCurrentEnergy() > 0) {
                     pauseMission();
                     int damage = missionCm2.act();
+
+                    logMissionAction(missionCm2.getName() + ": \"" + missionCm2.getVoiceLine() + "\"");
+                    
+                    pauseMission();
                     logMissionAction(missionCm2.getName() + " strikes for " + damage + " damage!");
+                    
+                    pauseMission();
                     logMissionAction(missionThreat.defend(damage));
                     sendMissionState();
                     if (missionThreat.isDefeated()) break;
@@ -118,7 +133,10 @@ public class SimulationManager {
                     pauseMission();
                     logMissionAction(missionThreat.attack(missionCm2));
                     sendMissionState();
-                    if (missionCm2.getCurrentEnergy() <= 0) logMissionAction(missionCm2.getName() + " has fallen!");
+                    if (missionCm2.getCurrentEnergy() <= 0) {
+                        pauseMission();
+                        logMissionAction(missionCm2.getName() + " has fallen!");
+                    }
                 }
             }
 

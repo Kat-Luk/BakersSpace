@@ -24,11 +24,14 @@ public class Chef extends CrewMember{
     @Override
     public int act() {
         int damage = calculateDamage();
-        Random random = new Random();
-        System.out.println(getName() + ": " + gordonRamsayQuotes[random.nextInt(gordonRamsayQuotes.length)]);
         int rageDamage = damage + lastDamageTaken;
         lastDamageTaken = 0;
         return rageDamage;
+    }
+
+    @Override
+    public String getVoiceLine() {
+        return gordonRamsayQuotes[new Random().nextInt(gordonRamsayQuotes.length)];
     }
 
     @Override
