@@ -55,20 +55,20 @@ public class CrewMemberDetailActivity extends AppCompatActivity {
             Toast.makeText(this, member.getName() + " is fully recharged!", Toast.LENGTH_SHORT).show();
         });
 
-        findViewById(R.id.btnSendToSim).setOnClickListener(v -> {
-            if (member.getCurrentEnergy() <= 10) {
-                Toast.makeText(this, "Not enough energy to train!", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            // TODO: hook into CookingSimulationActivity when ready
-            Toast.makeText(this, "Sending to Cooking Simulation...", Toast.LENGTH_SHORT).show();
-            finish();
-        });
-
-        findViewById(R.id.btnSendToMission).setOnClickListener(v -> {
-            // TODO: hook into MissionControlActivity when ready
-            Toast.makeText(this, "Sending to Mission Control...", Toast.LENGTH_SHORT).show();
-            finish();
-        });
+//        findViewById(R.id.btnSendToSim).setOnClickListener(v -> {
+//            if (member.getCurrentEnergy() <= 10) {
+//                Toast.makeText(this, "Not enough energy to train!", Toast.LENGTH_SHORT).show();
+//                return;
+//            }
+//
+//            Toast.makeText(this, "Sending to Cooking Simulation...", Toast.LENGTH_SHORT).show();
+//            finish();
+//        });
+//
+//        findViewById(R.id.btnSendToMission).setOnClickListener(v -> {
+//
+//            Toast.makeText(this, "Sending to Mission Control...", Toast.LENGTH_SHORT).show();
+//            finish();
+//        });
     }
 }
