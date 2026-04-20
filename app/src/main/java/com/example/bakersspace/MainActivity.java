@@ -27,8 +27,7 @@ public class MainActivity extends AppCompatActivity {
 //
 //        findViewById(R.id.btnCookingSimulation).setOnClickListener(v ->
 //                startActivity(new Intent(this, CookingSimulationActivity.class)));
-//
-//        findViewById(R.id.btnMissionControl).setOnClickListener(v ->
-//                startActivity(new Intent(this, MissionControlActivity.class)));
+       findViewById(R.id.btnMissionControl).setOnClickListener(v ->
+               startActivity(new Intent(this, MissionControlActivity.class)));
     }
 }
