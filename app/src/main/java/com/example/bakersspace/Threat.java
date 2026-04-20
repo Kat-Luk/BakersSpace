@@ -97,7 +97,7 @@ public class Threat {
         energy -= actualDamage;
         if (energy < 0) energy = 0;
 
-        sb.append(name).append(" takes ").append(actualDamage).append(" damage! (Health: ").append(energy).append("/").append(maxEnergy).append(")");
+        sb.append(name).append(" takes ").append(actualDamage).append(" damage!");
         return sb.toString();
     }
 
