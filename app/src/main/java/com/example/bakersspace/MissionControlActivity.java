@@ -17,9 +17,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Queue;
 
 public class MissionControlActivity extends AppCompatActivity {
 
@@ -35,40 +33,23 @@ public class MissionControlActivity extends AppCompatActivity {
     private ProgressBar hpBarCm1, hpBarCm2, hpBarThreat;
     private TextView hpTextCm1, hpTextCm2, hpTextThreat;
     
-    private Storage storage;
     private List<CrewMember> availableMembers;
     private List<String> memberNames;
     
-    private Queue<MissionEvent> missionEvents = new LinkedList<>();
     private Handler handler = new Handler();
-
-    private static class MissionEvent {
-        String message;
-        String threatName;
-        int cm1Hp, cm1Max, cm2Hp, cm2Max, tHp, tMax;
-        boolean isEnd = false;
-        String summary;
-
-        MissionEvent(String message, String threatName, int cm1Hp, int cm1Max, int cm2Hp, int cm2Max, int tHp, int tMax) {
-            this.message = message;
-            this.threatName = threatName;
-            this.cm1Hp = cm1Hp; this.cm1Max = cm1Max;
-            this.cm2Hp = cm2Hp; this.cm2Max = cm2Max;
-            this.tHp = tHp; this.tMax = tMax;
-        }
-    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mission_control);
 
-        storage = Storage.getInstance();
         initViews();
         setupSpinners();
 
         btnLaunch.setOnClickListener(v -> launchMission());
         btnLog.setOnClickListener(v -> showMissionLog());
+
+        resumeActiveMission();
     }
 
     private void initViews() {
@@ -96,7 +77,8 @@ public class MissionControlActivity extends AppCompatActivity {
     }
 
     private void setupSpinners() {
-        availableMembers = storage.listCrewMembers();
+        // Only show members currently in Oven Quarters (who aren't already busy)
+        availableMembers = OvenQuarters.getInstance().getMembers();
         memberNames = new ArrayList<>();
         for (CrewMember cm : availableMembers) {
             memberNames.add(cm.getName() + " (" + cm.getSpecialization() + ")");
@@ -125,11 +107,24 @@ public class MissionControlActivity extends AppCompatActivity {
             @Override
             public void onNothingSelected(AdapterView<?> parent) {}
         });
+        
+        if (availableMembers.size() < 2 && !SimulationManager.getInstance().isMissionActive()) {
+            txtStatus.setText("Not enough crew members in Oven Quarters!");
+            btnLaunch.setEnabled(false);
+        } else {
+            btnLaunch.setEnabled(true);
+        }
     }
 
     private void updatePreview(TextView tv, CrewMember cm) {
         tv.setText(String.format("Skill: %d | Resilience: %d | Energy: %d/%d", 
                 cm.getSkill(), cm.getResilence(), cm.getCurrentEnergy(), cm.getMaxEnergy()));
+    }
+
+    private void resumeActiveMission() {
+        if (SimulationManager.getInstance().isMissionActive()) {
+            attachToMission();
+        }
     }
 
     private void launchMission() {
@@ -149,79 +144,66 @@ public class MissionControlActivity extends AppCompatActivity {
         CrewMember cm1 = availableMembers.get(pos1);
         CrewMember cm2 = availableMembers.get(pos2);
 
-        // Prep UI
+        SimulationManager.getInstance().startMission(cm1, cm2);
+        attachToMission();
+    }
+
+    private void attachToMission() {
         btnLaunch.setEnabled(false);
         spinner1.setEnabled(false);
         spinner2.setEnabled(false);
-        progressBar.setVisibility(View.VISIBLE);
+        
+        boolean isComplete = SimulationManager.getInstance().isMissionComplete();
+        progressBar.setVisibility(isComplete ? View.GONE : View.VISIBLE);
         layoutBattle.setVisibility(View.VISIBLE);
+        
+        CrewMember cm1 = SimulationManager.getInstance().getMissionCm1();
+        CrewMember cm2 = SimulationManager.getInstance().getMissionCm2();
+        
+        if (cm1 == null || cm2 == null) return;
         
         nameCm1.setText(cm1.getName());
         nameCm2.setText(cm2.getName());
         if (cm1.getAvatarResId() != -1) imgCm1.setImageResource(cm1.getAvatarResId());
         if (cm2.getAvatarResId() != -1) imgCm2.setImageResource(cm2.getAvatarResId());
-        
-        missionEvents.clear();
 
-        // Run mission and collect messages
-        MissionControl.getInstance().launchMission(cm1, cm2, new MissionControl.MissionListener() {
-            private int c1H, c1M, c2H, c2M, tH, tM;
-            private String tName;
-
+        SimulationManager.getInstance().setMissionListener(new MissionControl.MissionListener() {
             @Override
             public void onActionUpdate(String message) {
-                missionEvents.add(new MissionEvent(message, tName, c1H, c1M, c2H, c2M, tH, tM));
+                runOnUiThread(() -> txtStatus.setText(message));
             }
 
             @Override
             public void onStateUpdate(String threatName, int cm1Hp, int cm1Max, int cm2Hp, int cm2Max, int threatHp, int threatMax) {
-                tName = threatName;
-                c1H = cm1Hp; c1M = cm1Max; c2H = cm2Hp; c2M = cm2Max; tH = threatHp; tM = threatMax;
+                runOnUiThread(() -> {
+                    nameThreat.setText(threatName);
+                    updateHpBar(hpBarCm1, hpTextCm1, cm1Hp, cm1Max);
+                    updateHpBar(hpBarCm2, hpTextCm2, cm2Hp, cm2Max);
+                    updateHpBar(hpBarThreat, hpTextThreat, threatHp, threatMax);
+                });
             }
 
             @Override
             public void onMissionEnd(boolean success, String summary) {
-                MissionEvent endEvent = new MissionEvent(summary, tName, c1H, c1M, c2H, c2M, tH, tM);
-                endEvent.isEnd = true;
-                endEvent.summary = summary;
-                missionEvents.add(endEvent);
-                displayEventsSequentially();
+                runOnUiThread(() -> {
+                    txtStatus.setText(summary);
+                    progressBar.setVisibility(View.GONE);
+                    btnLaunch.setEnabled(true);
+                    btnLaunch.setText("Return to Quarters");
+                    btnLaunch.setOnClickListener(v -> {
+                        SimulationManager.getInstance().clearMission();
+                        setupSpinners();
+                        recreate();
+                    });
+                });
             }
         });
-    }
-
-    private void displayEventsSequentially() {
-        if (missionEvents.isEmpty()) {
-            finalizeUIAfterMission();
-            return;
-        }
-
-        MissionEvent event = missionEvents.poll();
-        txtStatus.setText(event.message);
-        if (event.threatName != null) {
-            nameThreat.setText(event.threatName);
-        }
-        
-        // Update health bars!
-        updateHpBar(hpBarCm1, hpTextCm1, event.cm1Hp, event.cm1Max);
-        updateHpBar(hpBarCm2, hpTextCm2, event.cm2Hp, event.cm2Max);
-        updateHpBar(hpBarThreat, hpTextThreat, event.tHp, event.tMax);
-
-        handler.postDelayed(this::displayEventsSequentially, 1200); 
     }
 
     private void updateHpBar(ProgressBar bar, TextView text, int current, int max) {
         bar.setMax(max);
         bar.setProgress(current);
         text.setText("HP: " + current + "/" + max);
-    }
-
-    private void finalizeUIAfterMission() {
-        btnLaunch.setEnabled(true);
-        spinner1.setEnabled(true);
-        spinner2.setEnabled(true);
-        progressBar.setVisibility(View.GONE);
-        setupSpinners();
     }
 
     private void showMissionLog() {
@@ -239,5 +221,11 @@ public class MissionControlActivity extends AppCompatActivity {
                 .setMessage(sb.toString())
                 .setPositiveButton("Close", null)
                 .show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        SimulationManager.getInstance().setMissionListener(null);
     }
 }

@@ -21,12 +21,11 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        //TODO: uncomment once other xml files are done
+
        findViewById(R.id.btnOvenQuarters).setOnClickListener(v ->
                startActivity(new Intent(this, OvenQuartersActivity.class)));
-//
-//        findViewById(R.id.btnCookingSimulation).setOnClickListener(v ->
-//                startActivity(new Intent(this, CookingSimulationActivity.class)));
+       findViewById(R.id.btnCookingSimulation).setOnClickListener(v ->
+                startActivity(new Intent(this, CookingSimulationActivity.class)));
        findViewById(R.id.btnMissionControl).setOnClickListener(v ->
                startActivity(new Intent(this, MissionControlActivity.class)));
     }

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="Cooking Simulation"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select Crew Member to Train"
+        android:layout_marginBottom="4dp" />
+
+    <Spinner
+        android:id="@+id/spinner_trainee"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:id="@+id/txt_trainee_preview"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Skill: -- | Energy: --"
+        android:textSize="12sp"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btn_start_training"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:text="START TRAINING"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Progress Section -->
+    <LinearLayout
+        android:id="@+id/layout_training_progress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:layout_marginBottom="12dp">
+
+        <TextView
+            android:id="@+id/txt_display_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Name"
+            android:textStyle="bold" />
+
+        <ProgressBar
+            android:id="@+id/progress_training_bar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:progressTint="#4CAF50"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:id="@+id/txt_training_stats"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Energy: -- | XP: --"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progress_sim_running"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="299dp"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:visibility="gone"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:id="@+id/txt_sim_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ready to train..."
+        android:layout_marginBottom="12dp"
+        android:textAlignment="center" />
+
+    <Button
+        android:id="@+id/btn_finish_and_return"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:text="Finish &amp; Return"
+        android:visibility="gone" />
+
+</LinearLayout>
