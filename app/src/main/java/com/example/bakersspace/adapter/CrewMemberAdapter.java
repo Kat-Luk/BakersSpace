@@ -36,10 +36,10 @@ public class CrewMemberAdapter extends RecyclerView.Adapter<CrewMemberAdapter.Vi
     @Override
     public void onBindViewHolder(ViewHolder holder, int position) {
         CrewMember member = members.get(position);
+        holder.ivAvatar.setImageResource(member.getAvatarResId());
         holder.tvName.setText(member.getName());
         holder.tvType.setText(member.getSpecialization());
         holder.tvEnergy.setText(member.getCurrentEnergy() + "/" + member.getMaxEnergy());
-        holder.ivAvatar.setImageResource(member.getAvatarResId());
         holder.itemView.setOnClickListener(v -> listener.onMemberClick(member));
     }
 
