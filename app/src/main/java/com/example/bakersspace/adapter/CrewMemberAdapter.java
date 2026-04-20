@@ -3,6 +3,7 @@ package com.example.bakersspace.adapter;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -35,6 +36,7 @@ public class CrewMemberAdapter extends RecyclerView.Adapter<CrewMemberAdapter.Vi
     @Override
     public void onBindViewHolder(ViewHolder holder, int position) {
         CrewMember member = members.get(position);
+        holder.ivAvatar.setImageResource(member.getAvatarResId());
         holder.tvName.setText(member.getName());
         holder.tvType.setText(member.getSpecialization());
         holder.tvEnergy.setText(member.getCurrentEnergy() + "/" + member.getMaxEnergy());
@@ -48,12 +50,14 @@ public class CrewMemberAdapter extends RecyclerView.Adapter<CrewMemberAdapter.Vi
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvName, tvType, tvEnergy;
+        ImageView ivAvatar;
 
         public ViewHolder(View itemView) {
             super(itemView);
             tvName = itemView.findViewById(R.id.tvMemberName);
             tvType = itemView.findViewById(R.id.tvMemberType);
             tvEnergy = itemView.findViewById(R.id.tvMemberEnergy);
+            ivAvatar = itemView.findViewById(R.id.ivMemberAvatar);  // ← and this
         }
     }
 }
