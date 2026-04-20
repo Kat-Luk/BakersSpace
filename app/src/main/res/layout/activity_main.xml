@@ -14,13 +14,28 @@
         android:text="Baker's Space"
         android:textSize="28sp" />
 
+    <ImageView
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginBottom="16dp"
+        android:src="@drawable/main_picture"
+        android:contentDescription="main pic" />
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="40dp"
+        android:layout_marginBottom="24dp"
         android:text="Okay soooo... our planet SweetieBlob got eaten... by a planet consuming monster Greedragon. Classic. Now we're on a spaceship called Tiramisonia trying to find new home before everything goes wrong. Spoiler: everything is going wrong."
         android:textAlignment="center"
         android:textSize="14sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="₊˚ ✧ ━━━━⊱⋆⊰━━━━ ✧ ₊˚"
+        android:textSize="14sp"
+        android:textColor="@color/text_dark"
+        android:layout_marginBottom="16dp"/>
 
     <Button
         android:id="@+id/btnOvenQuarters"
